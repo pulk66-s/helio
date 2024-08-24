@@ -2,14 +2,22 @@ CXX 		= g++
 
 EXE 		= helio
 IMGUI_DIR 	= lib/imgui
-SOURCES 	= src/main.cpp
+
+SOURCES 	= src/main.cpp						\
+			src/SDL2/init.cpp					\
+			src/Game/launch.cpp					\
+			src/Graphic/launch.cpp				\
+			src/Graphic/Window/HelloWindow.cpp	\
+			src/Graphic/Window/SDLWindow.cpp	\
+			src/Graphic/Frame/HelloFrame.cpp	\
+
 SOURCES 	+= $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_demo.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui_tables.cpp $(IMGUI_DIR)/imgui_widgets.cpp
 SOURCES 	+= $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp $(IMGUI_DIR)/backends/imgui_impl_sdlrenderer2.cpp
 OBJS		:= $(SOURCES:.cpp=.o)
 UNAME_S 	:= $(shell uname -s)
 
-CXXFLAGS = -std=c++11 -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends
-CXXFLAGS += -g -Wall -Wformat
+CXXFLAGS 	= -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends -I./src
+CXXFLAGS 	+= -g -W -Wall -Wextra -Wformat -Wdelete-incomplete
 LIBS =
 
 ##---------------------------------------------------------------------
