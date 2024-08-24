@@ -9,6 +9,7 @@ SOURCES 	= src/main.cpp						\
 			src/Graphic/launch.cpp				\
 			src/Graphic/Window/HelloWindow.cpp	\
 			src/Graphic/Window/SDLWindow.cpp	\
+			src/Graphic/Window/GameWindow.cpp	\
 			src/Graphic/Frame/HelloFrame.cpp	\
 
 SOURCES 	+= $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_demo.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui_tables.cpp $(IMGUI_DIR)/imgui_widgets.cpp

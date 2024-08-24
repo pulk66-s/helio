@@ -8,7 +8,7 @@
 
 namespace graphic
 {
-    class SDLWindow : public graphic::IWindow
+    class SDLWindow : public IWindow
     {
     protected:
         SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
