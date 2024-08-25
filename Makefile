@@ -1,30 +1,33 @@
-CXX 		= g++
+CXX 		= g++ -g3 -fsanitize=address
 
-EXE 		= helio
-IMGUI_DIR 	= lib/imgui
-RPC_DIR		= lib/rpc
+EXE 			= helio
+IMGUI_DIR 		= lib/imgui
+RPC_DIR			= lib/rpc
+NLOHMANN_DIR	= lib/nlohmann
 
 SOURCES 	= src/main.cpp						\
 			src/Api/BackendApi.cpp				\
 			src/Api/RabbitMQ.cpp				\
+			src/Api/Routes/User.cpp				\
+			src/Api/Data/Request.cpp			\
 			src/Game/launch.cpp					\
+			src/SDL2/init.cpp					\
+			src/Game/Player.cpp					\
+			src/Graphic/launch.cpp				\
+			src/Graphic/Window/HelloWindow.cpp	\
+			src/Graphic/Window/SDLWindow.cpp	\
+			src/Graphic/Window/GameWindow.cpp	\
+			src/Graphic/Frame/HelloFrame.cpp	\
 
-			# src/SDL2/init.cpp					\
-			# src/Game/Player.cpp					\
-			# src/Graphic/launch.cpp				\
-			# src/Graphic/Window/HelloWindow.cpp	\
-			# src/Graphic/Window/SDLWindow.cpp	\
-			# src/Graphic/Window/GameWindow.cpp	\
-			# src/Graphic/Frame/HelloFrame.cpp	\
-
-# SOURCES 	+= $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_demo.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui_tables.cpp $(IMGUI_DIR)/imgui_widgets.cpp
-# SOURCES 	+= $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp $(IMGUI_DIR)/backends/imgui_impl_sdlrenderer2.cpp
+SOURCES 	+= $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_demo.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui_tables.cpp $(IMGUI_DIR)/imgui_widgets.cpp
+SOURCES 	+= $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp $(IMGUI_DIR)/backends/imgui_impl_sdlrenderer2.cpp
 OBJS		:= $(SOURCES:.cpp=.o)
 UNAME_S 	:= $(shell uname -s)
 
 CXXFLAGS	:= -I./src -L./lib -L/usr/bin
 CXXFLAGS 	+= -I$(IMGUI_DIR) -I$(IMGUI_DIR)/backends
 CXXFLAGS	+= -I$(RPC_DIR)
+CXXFLAGS	+= -I$(NLOHMANN_DIR)
 CXXFLAGS 	+= -g -W -Wall -Wextra -Wformat -Wdelete-incomplete
 CXXFLAGS	+= -lamqpcpp -lpthread -ldl
 LIBS =

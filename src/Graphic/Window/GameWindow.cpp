@@ -9,6 +9,8 @@ namespace graphic
     void GameWindow::update()
     {
         this->updateStart();
+        if (this->displayWin)
+            this->displayWin->update();
         this->updateEnd();
     }
 }

@@ -11,12 +11,11 @@
 // Main code
 int main(int, char **)
 {
-    // if (init_sdl2())
-    //     return 1;
-    std::cout << "main" << std::endl;
+    if (init_sdl2())
+        return 1;
     launch_game();
-    // ImGui_ImplSDLRenderer2_Shutdown();
-    // ImGui_ImplSDL2_Shutdown();
-    // ImGui::DestroyContext();
+    ImGui_ImplSDLRenderer2_Shutdown();
+    ImGui_ImplSDL2_Shutdown();
+    ImGui::DestroyContext();
     return 0;
 }

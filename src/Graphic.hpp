@@ -1,3 +1,5 @@
 #pragma once
 
-void launch_graphic(void);
+#include "Game/Session.hpp"
+
+void launch_graphic(game::Session &session);

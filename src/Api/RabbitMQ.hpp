@@ -7,6 +7,7 @@
 #include <amqpcpp/libboostasio.h>
 #include <memory>
 #include <thread>
+#include "Api/Data/Request.hpp"
 
 namespace api
 {
@@ -16,21 +17,19 @@ namespace api
         std::string uuid;
         AMQP::Address address;
         boost::asio::io_context io_context;
-        std::shared_ptr<AMQP::LibBoostAsioHandler> handler = nullptr;
-        std::shared_ptr<AMQP::TcpConnection> connection = nullptr;
-        std::shared_ptr<AMQP::TcpChannel> channel = nullptr;
-        std::string callbackQueue;
-        std::thread io_thread;
+        AMQP::LibBoostAsioHandler *handler = nullptr;
+        AMQP::TcpConnection *connection = nullptr;
+        AMQP::TcpChannel *channel = nullptr;
+        std::string callbackQueue = "helio-desktop-testing-dequeue";
 
         void setupCallbackQueue();
-        std::shared_ptr<AMQP::Envelope> createEnvelope(std::string payload);
         std::string getExchange(std::string queue);
         std::string getRoutingKey(std::string queue);
 
     public:
         RabbitMQ(std::string user = "guest", std::string pwd = "guest", std::string host = "localhost", std::string venv = "/");
-        ~RabbitMQ();
         int run();
-        void call(std::string queue, std::string payload);
+        void call(std::string queue, std::string payload, std::function<void(const char *, std::size_t)> callback);
+        void formattedCall(std::string queue, data::Request payload, std::function<void(json, std::size_t)> callback);
     };
 } // namespace api
