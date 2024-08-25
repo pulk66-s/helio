@@ -1,3 +1,3 @@
 #pragma once
 
-void launch_game(void);
+int launch_game(void);
