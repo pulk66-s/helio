@@ -19,12 +19,10 @@ namespace graphic::window
         this->updateStart();
         if (this->session->getPlayer())
         {
-            // std::cout << "playerFrame" << std::endl;
             this->playerFrame.update();
         }
         else
         {
-            // std::cout << "login" << std::endl;
             this->login.update();
         }
         this->updateEnd();
