@@ -2,6 +2,12 @@
 
 namespace graphic::window
 {
+    SessionWindow::SessionWindow(std::shared_ptr<game::Session> session)
+        : login(session)
+    {
+        this->session = session;
+    }
+
     void SessionWindow::init(std::string title, int width, int height)
     {
         SDLWindow::init(title, width, height);
@@ -11,7 +17,7 @@ namespace graphic::window
     void SessionWindow::update()
     {
         this->updateStart();
-        if (!this->player)
+        if (!this->session->getPlayer())
             this->login.update();
         this->updateEnd();
     }

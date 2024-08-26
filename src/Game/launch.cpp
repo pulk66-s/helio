@@ -7,9 +7,14 @@
 
 int launch_game(void)
 {
-    api::routes::UserRoutes user;
     std::shared_ptr<game::Session> session = std::make_shared<game::Session>();
 
+    std::cout << "before" << std::endl;
+    session->init();
+    std::cout << "mid" << std::endl;
+    session->api.run();
+    std::cout << "after" << std::endl;
     launch_graphic(session);
-    return user.run();
+    for (;;);
+    return 0;
 }

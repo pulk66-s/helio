@@ -6,7 +6,7 @@
 
 void launch_graphic(std::shared_ptr<game::Session> session)
 {
-    std::shared_ptr<graphic::IWindow> win = std::make_unique<graphic::window::GameWindow>();
+    std::shared_ptr<graphic::IWindow> win = std::make_unique<graphic::window::GameWindow>(session);
 
     win->init("Helio", 1280, 720);
     while (!win->exit())

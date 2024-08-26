@@ -3,16 +3,22 @@
 
 namespace graphic::frame
 {
-    LoginFrame::LoginFrame()
+    LoginFrame::LoginFrame(std::shared_ptr<game::Session> session)
         : AFrame("Login"), inputText("Login input", 25, [this](std::string value)
                                      { this->inputResult(value); }),
           inputLabel("Discord Id", true)
     {
+        this->session = session;
+    }
+
+    LoginFrame::~LoginFrame()
+    {
+        std::cout << "LoginFrame::~LoginFrame" << std::endl;
     }
 
     void LoginFrame::inputResult(std::string value)
     {
-        std::cout << "value: " << value << std::endl;
+        this->session->setupPlayer(value);
     }
 
     void LoginFrame::destroy()

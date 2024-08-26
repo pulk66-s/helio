@@ -5,7 +5,6 @@
 namespace api
 {
     RabbitMQ::RabbitMQ(std::string user, std::string password, std::string host, std::string venv)
-        : address(AMQP::Address("amqp://" + user + ":" + password + "@" + host + venv))
     {
         std::stringstream ss;
 
@@ -13,8 +12,13 @@ namespace api
         this->uuid = ss.str();
         this->handler = new AMQP::LibBoostAsioHandler(this->io_context);
         this->connection = new AMQP::TcpConnection(this->handler, this->address);
-        this->channel = new AMQP::TcpChannel(this->connection);
+        this->channel = std::make_shared<AMQP::TcpChannel>(this->connection);
         this->setupCallbackQueue();
+    }
+
+    RabbitMQ::RabbitMQ(std::shared_ptr<AMQP::TcpChannel> channel)
+    {
+        this->channel = channel;
     }
 
     void RabbitMQ::setupCallbackQueue()
@@ -28,7 +32,9 @@ namespace api
 
     int RabbitMQ::run()
     {
-        return this->io_context.run();
+        this->thread = std::thread([&]()
+                                   { this->io_context.run(); });
+        return 0;
     }
 
     std::string RabbitMQ::getExchange(std::string queue)

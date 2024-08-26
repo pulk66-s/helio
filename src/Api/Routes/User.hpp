@@ -1,17 +1,18 @@
 #pragma once
 
 #include <string>
-#include "Api/BackendApi.hpp"
+#include "Api/RabbitMQ.hpp"
 #include "Api/Data/User.hpp"
 
 namespace api::routes
 {
-    class UserRoutes : public BackendApi
+    class UserRoutes : public RabbitMQ
     {
     private:
         std::string getMyRoute = "user.rpc.get_my_user";
 
     public:
+        UserRoutes(std::shared_ptr<AMQP::TcpChannel> channel);
         void getMy(std::string discord_id);
     };
 } // namespace api

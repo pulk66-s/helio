@@ -2,6 +2,11 @@
 
 namespace api::routes
 {
+    UserRoutes::UserRoutes(std::shared_ptr<AMQP::TcpChannel> channel)
+        : RabbitMQ(channel)
+    {
+    }
+
     void UserRoutes::getMy(std::string discord_id)
     {
         api::data::user::GetMyRequest req(discord_id);

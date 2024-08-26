@@ -19,8 +19,10 @@ namespace graphic::input
 
     void Text::update()
     {
-        if (ImGui::InputText(this->label.c_str(), this->buff, this->size, ImGuiInputTextFlags_EnterReturnsTrue))
+        if (ImGui::InputText(this->label.c_str(), this->buff, this->size, ImGuiInputTextFlags_EnterReturnsTrue)) {
+            std::cout << "Text::update " << std::string(this->buff) << std::endl;
             this->callback(std::string(this->buff));
+        }
     }
 
     void Text::destroy()
