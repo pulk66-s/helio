@@ -12,6 +12,14 @@ namespace graphic::window
     {
         SDLWindow::init(title, width, height);
         this->login.init();
+        this->playerFrame.init();
+    }
+
+    void SessionWindow::destroy()
+    {
+        SDLWindow::destroy();
+        this->login.destroy();
+        this->playerFrame.destroy();
     }
 
     void SessionWindow::update()

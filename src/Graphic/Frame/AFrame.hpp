@@ -8,7 +8,7 @@ namespace graphic::frame
     class AFrame : public IFrame
     {
     protected:
-        bool open = true;
+        bool _open = true;
         std::string name;
         bool newWindow;
 
@@ -18,5 +18,7 @@ namespace graphic::frame
         void updateEnd();
         bool updateStart();
         void destroy();
+        void close();
+        void open();
     };
 } // namespace graphic

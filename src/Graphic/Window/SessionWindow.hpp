@@ -19,6 +19,7 @@ namespace graphic::window
     public:
         SessionWindow(std::shared_ptr<game::Session> session);
         void update();
+        void destroy();
         void init(std::string title, int width, int height);
     };
 } // namespace graphic

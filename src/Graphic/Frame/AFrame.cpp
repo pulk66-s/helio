@@ -20,14 +20,24 @@ namespace graphic::frame
     bool AFrame::updateStart()
     {
         if (this->newWindow)
-            return this->open && ImGui::Begin(this->name.c_str(), &this->open);
+            return this->_open && ImGui::Begin(this->name.c_str(), &this->_open);
         else
-            return this->open;
+            return this->_open;
     }
 
     void AFrame::updateEnd()
     {
         if (this->newWindow)
             ImGui::End();
+    }
+
+    void AFrame::close()
+    {
+        this->_open = false;
+    }
+
+    void AFrame::open()
+    {
+        this->_open = true;
     }
 } // namespace graphic::frame

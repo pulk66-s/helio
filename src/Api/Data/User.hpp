@@ -38,4 +38,14 @@ namespace api::data::user
             this->experience_to_next_level = j["experience_to_next_level"];
         }
     };
+
+    struct GetMyInventoryRequest : public Request
+    {
+        GetMyInventoryRequest(std::string discord_id) : Request(discord_id) {}
+    };
+
+    struct GetMyInventoryResponse : public DeSerializable
+    {
+
+    };
 } // namespace api::data

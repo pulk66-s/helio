@@ -3,19 +3,24 @@
 namespace graphic::frame
 {
     PlayerFrame::PlayerFrame(std::shared_ptr<game::Session> session)
-        : AFrame("session player infos", true), infos("player infos", 9, {"experience", "gold", "crystal", "is_admin", "uuid", "created_at", "discord_id", "level", "experience_to_next_level"})
+        : AFrame("session player infos", true), infos("player infos", 9, {"experience", "gold", "crystal", "is_admin", "uuid", "created_at", "discord_id", "level", "experience_to_next_level"}),
+          inventory("Open inventory")
     {
         this->session = session;
+        this->inventoryFrame.close();
     }
 
     void PlayerFrame::init()
     {
-        this->infos.update();
+        this->infos.init();
+        this->inventory.init([&]()
+                             { this->inventoryFrame.open(); });
     }
 
     void PlayerFrame::destroy()
     {
         this->infos.destroy();
+        this->inventory.destroy();
     }
 
     void PlayerFrame::updateData()
@@ -35,6 +40,8 @@ namespace graphic::frame
             return;
         this->updateData();
         this->infos.update();
+        this->inventory.update();
+        this->inventoryFrame.update();
         this->updateEnd();
     }
 } // namespace graphic::frame

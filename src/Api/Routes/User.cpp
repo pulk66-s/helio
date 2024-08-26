@@ -13,4 +13,11 @@ namespace api::routes
 
         this->call(this->getMyRoute, req.serialize().dump(), callback);
     }
+
+    void UserRoutes::getMyInventory(std::string discord_id, AMQP::MessageCallback callback)
+    {
+        api::data::user::GetMyInventoryRequest req(discord_id);
+
+        this->call(this->getMyInventoryRoute, req.serialize().dump(), callback);
+    }
 } // namespace api

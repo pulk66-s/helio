@@ -4,6 +4,8 @@
 #include "Game/Session.hpp"
 #include "Graphic/Text.hpp"
 #include "Graphic/Table.hpp"
+#include "Graphic/Button.hpp"
+#include "Graphic/Frame/PlayerInventoryFrame.hpp"
 #include <memory>
 
 namespace graphic::frame
@@ -12,7 +14,9 @@ namespace graphic::frame
     {
     private:
         std::shared_ptr<game::Session> session;
+        PlayerInventoryFrame inventoryFrame;
         Table infos;
+        Button inventory;
 
         void updateData();
 
