@@ -4,7 +4,7 @@
 #include "Graphic/Frame/IFrame.hpp"
 #include "Graphic/Color.hpp"
 
-namespace graphic
+namespace graphic::frame
 {
     class HelloWorldFrame : public IFrame
     {

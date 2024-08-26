@@ -8,11 +8,12 @@
 int launch_game(void)
 {
     api::routes::UserRoutes user;
-    game::Session session;
+    std::shared_ptr<game::Session> session = std::make_shared<game::Session>();
 
-    // launch_graphic(session);
-    user.getMy("LLLL", [](api::data::user::GetMyResponse callback) {
-        std::cout << "GOOD" << std::endl;
-    });
-    return user.run();
+    launch_graphic(session);
+    user.getMy("testUuid");
+    std::cout << "before" << std::endl;
+    user.run();
+    std::cout << "after" << std::endl;
+    return 0;
 }

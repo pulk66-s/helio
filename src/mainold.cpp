@@ -40,7 +40,7 @@ int main()
     std::string correlationId = generateUuid();
 
     // Declare the RPC callback function
-    auto onResponse = [&correlationId](const AMQP::Message &message, uint64_t deliveryTag, bool redelivered)
+    auto onResponse = [&](const AMQP::Message &message, uint64_t deliveryTag, bool redelivered)
     {
         if (message.correlationID() == correlationId)
         {

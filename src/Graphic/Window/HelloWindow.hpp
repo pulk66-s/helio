@@ -3,12 +3,12 @@
 #include "Graphic/Window/AWindow.hpp"
 #include "Graphic/Frame/HelloFrame.hpp"
 
-namespace graphic
+namespace graphic::window
 {
     class HelloWindow : public AWindow
     {
     private:
-        HelloWorldFrame frame;
+        frame::HelloWorldFrame frame;
 
     public:
         HelloWindow();

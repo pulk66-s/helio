@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Graphic/Frame/HelloFrame.hpp"
 
-namespace graphic
+namespace graphic::frame
 {
     void HelloWorldFrame::init()
     {

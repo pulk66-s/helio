@@ -1,6 +1,6 @@
 #include "Graphic/Window/HelloWindow.hpp"
 
-namespace graphic
+namespace graphic::window
 {
     HelloWindow::HelloWindow()
     {

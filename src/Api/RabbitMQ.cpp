@@ -41,26 +41,11 @@ namespace api
         return queue.substr(queue.find_last_of(".") + 1);
     }
 
-    void RabbitMQ::call(std::string queue, std::string payload, std::function<void(const char *, std::size_t)> callback)
+    void RabbitMQ::call(std::string queue, std::string payload, AMQP::MessageCallback onResponse)
     {
         std::cout << this->address << std::endl;
-        // std::string message = "{ \"discord_id\": \"testingUser123\", \"payload\": {} }";
 
         AMQP::Envelope envelope(payload.c_str(), payload.size());
-        AMQP::MessageCallback onResponse = [&](const AMQP::Message &message, uint64_t deliveryTag, bool redelivered)
-        {
-            std::cout << "received" << std::endl;
-            if (message.correlationID() == this->uuid)
-            {
-                char *buff = (char *)malloc(sizeof(char) * (message.bodySize() + 1));
-
-                memset(buff, 0, sizeof(char) * (message.bodySize() + 1));
-                memcpy(buff, message.body(), sizeof(char) * (message.bodySize()));
-                std::cout << "Received response: " << buff << std::endl;
-                callback(buff, message.bodySize());
-                free(buff);
-            }
-        };
 
         std::cout << this->getExchange(queue) << " " << this->getRoutingKey(queue) << " " << this->callbackQueue << " " << payload << std::endl;
         envelope.setCorrelationID(this->uuid);
@@ -74,16 +59,5 @@ namespace api
         std::cout << "consume" << std::endl;
         this->channel->publish("user", "get_my_user", envelope);
         std::cout << "published" << std::endl;
-    }
-
-    void RabbitMQ::formattedCall(std::string queue, data::Request payload, std::function<void(json, std::size_t)> callback)
-    {
-        json j = payload.serialize();
-
-        std::cout << "dump " << j.dump() << std::endl;
-        this->call(queue, j.dump(), [&](const char *data, std::size_t size)
-                   {
-            std::cout << "RabbitMQ::formattedCall" << std::endl;
-            callback(json::parse(data), size); });
     }
 } // namespace api

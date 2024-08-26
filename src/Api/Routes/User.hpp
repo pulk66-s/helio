@@ -12,6 +12,6 @@ namespace api::routes
         std::string getMyRoute = "user.rpc.get_my_user";
 
     public:
-        void getMy(std::string discord_id, std::function<void(data::user::GetMyResponse)> res);
+        void getMy(std::string discord_id);
     };
 } // namespace api

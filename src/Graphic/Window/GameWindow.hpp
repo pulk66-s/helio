@@ -1,17 +1,18 @@
 #pragma once
 
-#include "Graphic/Window/AWindow.hpp"
+#include "Graphic/Window/SDLWindow.hpp"
 #include <memory>
 
-namespace graphic
+namespace graphic::window
 {
-    class GameWindow : public AWindow
+    class GameWindow : public SDLWindow
     {
     private:
-        std::unique_ptr<IWindow> displayWin = nullptr;
+        IWindow *displayWin = nullptr;
 
     public:
         GameWindow();
         void update();
+        void init(std::string title, int width, int height);
     };
 } // namespace Graphic

@@ -2,17 +2,23 @@
 
 namespace api::routes
 {
-    void UserRoutes::getMy(std::string discord_id, std::function<void(data::user::GetMyResponse)> callback)
+    void UserRoutes::getMy(std::string discord_id)
     {
-        data::Request req(discord_id);
+        api::data::user::GetMyRequest req(discord_id);
+        AMQP::MessageCallback fn = [&](const AMQP::Message &message, uint64_t deliveryTag, bool redelivered)
+        {
+            if (message.correlationID() != this->uuid)
+                return;
+
+            char *buff = (char *)malloc(sizeof(char) * (message.bodySize() + 1));
+
+            memset(buff, 0, sizeof(char) * (message.bodySize() + 1));
+            memcpy(buff, message.body(), sizeof(char) * (message.bodySize()));
+            std::cout << "Received response: " << buff << std::endl;
+        };
+        std::cout << "DONE" << std::endl;
 
         std::cout << "UserRoutes::getMy" << std::endl;
-        this->formattedCall(this->getMyRoute, req, [callback](json res, std::size_t size)
-                            { 
-                                std::cout << "DONE " << std::endl;
-                                data::user::GetMyResponse data;
-
-                                data.deserialize(res);
-                                callback(data); });
+        this->call(this->getMyRoute, req.serialize().dump(), fn);
     }
 } // namespace api

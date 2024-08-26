@@ -6,6 +6,8 @@ namespace api::data::user
 {
     class GetMyRequest : public Request
     {
+    public:
+        GetMyRequest(std::string discord_id) : Request(discord_id) {}
     };
 
     class GetMyResponse : public Response

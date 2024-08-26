@@ -4,9 +4,9 @@
 #include "SDL2.hpp"
 #include <memory>
 
-void launch_graphic(game::Session &session)
+void launch_graphic(std::shared_ptr<game::Session> session)
 {
-    std::shared_ptr<graphic::IWindow> win = std::make_unique<graphic::GameWindow>();
+    std::shared_ptr<graphic::IWindow> win = std::make_unique<graphic::window::GameWindow>();
 
     win->init("Helio", 1280, 720);
     while (!win->exit())

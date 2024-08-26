@@ -9,5 +9,8 @@ namespace game
     {
     private:
         std::unique_ptr<Player> player = nullptr;
+
+    public:
+        void setPlayer(Player player);
     };
 } // namespace game
