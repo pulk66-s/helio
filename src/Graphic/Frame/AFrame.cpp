@@ -3,8 +3,10 @@
 
 namespace graphic::frame
 {
-    AFrame::AFrame(std::string name) : name(name)
+    AFrame::AFrame(std::string name, bool newWindow)
     {
+        this->name = name;
+        this->newWindow = newWindow;
     }
 
     void AFrame::destroy()
@@ -17,11 +19,15 @@ namespace graphic::frame
 
     bool AFrame::updateStart()
     {
-        return this->open && ImGui::Begin(this->name.c_str(), &this->open);
+        if (this->newWindow)
+            return this->open && ImGui::Begin(this->name.c_str(), &this->open);
+        else
+            return this->open;
     }
 
     void AFrame::updateEnd()
     {
-        ImGui::End();
+        if (this->newWindow)
+            ImGui::End();
     }
 } // namespace graphic::frame

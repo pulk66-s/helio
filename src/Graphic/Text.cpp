@@ -1,5 +1,6 @@
 #include "Graphic/Text.hpp"
 #include "Graphic/imgui.hpp"
+#include <iostream>
 
 namespace graphic
 {

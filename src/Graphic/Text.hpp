@@ -25,5 +25,7 @@ namespace graphic
         void setValue(bool value) { this->value = value ? "true" : "false"; };
         void setValue(int value) { this->value = std::to_string(value); };
         void setValue(std::size_t value) { this->value = std::to_string(value); };
+
+        std::string getValue() { return this->value; };
     };
 } // namespace graphic
