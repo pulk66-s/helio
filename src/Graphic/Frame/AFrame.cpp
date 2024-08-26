@@ -17,7 +17,7 @@ namespace graphic::frame
 
     bool AFrame::updateStart()
     {
-        return ImGui::Begin(this->name.c_str(), &this->open);
+        return this->open && ImGui::Begin(this->name.c_str(), &this->open);
     }
 
     void AFrame::updateEnd()

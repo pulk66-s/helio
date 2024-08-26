@@ -11,9 +11,5 @@ int launch_game(void)
     std::shared_ptr<game::Session> session = std::make_shared<game::Session>();
 
     launch_graphic(session);
-    user.getMy("testUuid");
-    std::cout << "before" << std::endl;
-    user.run();
-    std::cout << "after" << std::endl;
-    return 0;
+    return user.run();
 }

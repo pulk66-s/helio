@@ -22,6 +22,8 @@ SOURCES 	= src/main.cpp							\
 			src/Graphic/Frame/HelloFrame.cpp		\
 			src/Graphic/Frame/LoginFrame.cpp		\
 			src/Graphic/Frame/AFrame.cpp			\
+			src/Graphic/Input/Text.cpp				\
+			src/Graphic/Text.cpp					\
 
 SOURCES 	+= $(IMGUI_DIR)/imgui.cpp $(IMGUI_DIR)/imgui_demo.cpp $(IMGUI_DIR)/imgui_draw.cpp $(IMGUI_DIR)/imgui_tables.cpp $(IMGUI_DIR)/imgui_widgets.cpp
 SOURCES 	+= $(IMGUI_DIR)/backends/imgui_impl_sdl2.cpp $(IMGUI_DIR)/backends/imgui_impl_sdlrenderer2.cpp

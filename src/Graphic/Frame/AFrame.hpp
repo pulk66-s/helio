@@ -8,7 +8,7 @@ namespace graphic::frame
     class AFrame : public IFrame
     {
     protected:
-        bool open = false;
+        bool open = true;
         std::string name;
 
     public:
