@@ -2,6 +2,7 @@
 
 #include "Graphic/Window/SDLWindow.hpp"
 #include "Graphic/Frame/LoginFrame.hpp"
+#include "Graphic/Frame/PlayerFrame.hpp"
 #include "Game/Player.hpp"
 #include "Game/Session.hpp"
 #include <memory>
@@ -12,6 +13,7 @@ namespace graphic::window
     {
     private:
         frame::LoginFrame login;
+        frame::PlayerFrame playerFrame;
         std::shared_ptr<game::Session> session;
 
     public:

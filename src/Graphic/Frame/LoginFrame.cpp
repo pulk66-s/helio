@@ -11,11 +11,6 @@ namespace graphic::frame
         this->session = session;
     }
 
-    LoginFrame::~LoginFrame()
-    {
-        std::cout << "LoginFrame::~LoginFrame" << std::endl;
-    }
-
     void LoginFrame::inputResult(std::string value)
     {
         this->session->setupPlayer(value);

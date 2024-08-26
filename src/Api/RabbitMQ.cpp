@@ -30,11 +30,16 @@ namespace api
                        { std::cout << "Declared queue with name: " << this->callbackQueue << std::endl; });
     }
 
-    int RabbitMQ::run()
+    void RabbitMQ::run()
     {
         this->thread = std::thread([&]()
                                    { this->io_context.run(); });
-        return 0;
+    }
+
+    void RabbitMQ::stop()
+    {
+        this->io_context.stop();
+        this->thread.join();
     }
 
     std::string RabbitMQ::getExchange(std::string queue)
@@ -49,11 +54,8 @@ namespace api
 
     void RabbitMQ::call(std::string queue, std::string payload, AMQP::MessageCallback onResponse)
     {
-        std::cout << this->address << std::endl;
-
         AMQP::Envelope envelope(payload.c_str(), payload.size());
 
-        std::cout << this->getExchange(queue) << " " << this->getRoutingKey(queue) << " " << this->callbackQueue << " " << payload << std::endl;
         envelope.setCorrelationID(this->uuid);
         envelope.setReplyTo(this->callbackQueue);
         this->channel->consume(this->callbackQueue)
@@ -62,8 +64,6 @@ namespace api
                        { std::cout << "Successfully set up consumer: " << consumerTag << std::endl; })
             .onError([](const char *message)
                      { std::cerr << "channel consume error: " << message << std::endl; });
-        std::cout << "consume" << std::endl;
         this->channel->publish("user", "get_my_user", envelope);
-        std::cout << "published" << std::endl;
     }
 } // namespace api

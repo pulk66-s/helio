@@ -12,7 +12,7 @@ namespace game
     private:
         std::shared_ptr<Player> player = nullptr;
 
-        void setupPlayerOnSuccess(api::data::user::GetMyResponse res);
+        void setupPlayerOnSuccess(api::data::Response<api::data::user::GetMyResponse> res);
 
     public:
         api::BackendApi api;

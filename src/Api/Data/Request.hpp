@@ -7,25 +7,44 @@ using json = nlohmann::json;
 
 namespace api::data
 {
-    class Serializable
+    struct Serializable
     {
-    public:
         virtual json serialize() = 0;
     };
 
-    class DeSerializable
+    struct DeSerializable
     {
-    public:
         virtual void deserialize(json data) = 0;
     };
 
-    class Response : public DeSerializable
+    template <typename T>
+    struct ResponseStatus : public DeSerializable
     {
+        int status;
+        T data;
+
+        void deserialize(json j)
+        {
+            this->status = j["status"];
+            this->data.deserialize(j["data"]);
+        }
     };
 
-    class Request : public Serializable
+    template <typename T>
+    struct Response : public DeSerializable
     {
-    public:
+        std::string event;
+        ResponseStatus<T> data;
+
+        void deserialize(json j)
+        {
+            this->event = j["event"];
+            this->data.deserialize(j["data"]);
+        }
+    };
+
+    struct Request : public Serializable
+    {
         std::string discord_id;
         std::shared_ptr<Serializable> payload = nullptr;
 

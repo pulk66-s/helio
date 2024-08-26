@@ -29,7 +29,8 @@ namespace api
     public:
         RabbitMQ(std::string user = "guest", std::string pwd = "guest", std::string host = "localhost", std::string venv = "/");
         RabbitMQ(std::shared_ptr<AMQP::TcpChannel> channel);
-        int run();
+        void run();
+        void stop();
         void call(std::string queue, std::string payload, AMQP::MessageCallback callback);
     };
 } // namespace api

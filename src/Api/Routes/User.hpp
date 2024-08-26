@@ -13,6 +13,6 @@ namespace api::routes
 
     public:
         UserRoutes(std::shared_ptr<AMQP::TcpChannel> channel);
-        void getMy(std::string discord_id);
+        void getMy(std::string discord_id, AMQP::MessageCallback callback);
     };
 } // namespace api

@@ -3,7 +3,7 @@
 namespace graphic::window
 {
     SessionWindow::SessionWindow(std::shared_ptr<game::Session> session)
-        : login(session)
+        : login(session), playerFrame(session)
     {
         this->session = session;
     }
@@ -17,8 +17,16 @@ namespace graphic::window
     void SessionWindow::update()
     {
         this->updateStart();
-        if (!this->session->getPlayer())
+        if (this->session->getPlayer())
+        {
+            // std::cout << "playerFrame" << std::endl;
+            this->playerFrame.update();
+        }
+        else
+        {
+            // std::cout << "login" << std::endl;
             this->login.update();
+        }
         this->updateEnd();
     }
 } // namespace graphic::window

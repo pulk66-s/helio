@@ -9,6 +9,24 @@ namespace graphic
         this->newline = newline;
     }
 
+    Text::Text(bool value, bool newline)
+    {
+        this->value = value ? "true" : "false";
+        this->newline = newline;
+    }
+
+    Text::Text(std::size_t value, bool newline)
+    {
+        this->value = std::to_string(value);
+        this->newline = newline;
+    }
+
+    Text::Text(int value, bool newline)
+    {
+        this->value = std::to_string(value);
+        this->newline = newline;
+    }
+
     void Text::init()
     {
     }

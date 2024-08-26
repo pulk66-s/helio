@@ -22,6 +22,7 @@ SOURCES 	= src/main.cpp							\
 			src/Graphic/Frame/HelloFrame.cpp		\
 			src/Graphic/Frame/LoginFrame.cpp		\
 			src/Graphic/Frame/AFrame.cpp			\
+			src/Graphic/Frame/PlayerFrame.cpp		\
 			src/Graphic/Input/Text.cpp				\
 			src/Graphic/Text.cpp					\
 

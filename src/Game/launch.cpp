@@ -15,6 +15,6 @@ int launch_game(void)
     session->api.run();
     std::cout << "after" << std::endl;
     launch_graphic(session);
-    for (;;);
+    session->api.stop();
     return 0;
 }

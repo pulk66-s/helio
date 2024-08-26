@@ -19,7 +19,6 @@ namespace graphic::frame
 
     public:
         LoginFrame(std::shared_ptr<game::Session> session);
-        ~LoginFrame();
         void init();
         void update();
         void destroy();

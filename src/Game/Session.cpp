@@ -21,16 +21,26 @@ namespace game
     {
     }
 
-    void Session::setupPlayerOnSuccess(api::data::user::GetMyResponse res)
+    void Session::setupPlayerOnSuccess(api::data::Response<api::data::user::GetMyResponse> res)
     {
-        std::cout << "Session::setupPlayerOnSuccess" << std::endl;
+        this->player = std::make_shared<Player>(res.data.data);
     }
 
     void Session::setupPlayer(std::string discordId)
     {
         std::cout << "setupPlayer " << discordId << std::endl;
-        // this->api.user->getMy(discordId, [this](api::data::user::GetMyResponse res)
-        //                      { this->setupPlayerOnSuccess(res); });
-        this->api.user->getMy(discordId);
+
+        this->api.user->getMy(discordId, [&](const AMQP::Message &message, uint64_t deliveryTag, bool redelivered)
+                              {
+            api::data::Response<api::data::user::GetMyResponse> res;
+
+            char *buff = (char *)malloc(sizeof(char) * (message.bodySize() + 1));
+
+            memset(buff, 0, sizeof(char) * (message.bodySize() + 1));
+            memcpy(buff, message.body(), sizeof(char) * (message.bodySize()));
+            std::cout << "Received response: " << buff << std::endl;
+            res.deserialize(json::parse(buff));
+            this->setupPlayerOnSuccess(res);
+            free(buff); });
     }
 } // namespace game

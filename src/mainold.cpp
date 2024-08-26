@@ -49,6 +49,7 @@ int main()
             memset(buff, 0, sizeof(char) * (message.bodySize() + 1));
             memcpy(buff, message.body(), sizeof(char) * (message.bodySize()));
             std::cout << "Received response: " << buff << std::endl;
+            free(buff);
         }
     };
 
@@ -67,6 +68,11 @@ int main()
     std::cout << "Sent request: " << message << std::endl;
 
     // Run the Boost ASIO event loop
+    std::thread t([&]()
+                  { io_context.run(); });
 
-    return io_context.run();
+    usleep(3 * 1000000);
+    io_context.stop();
+    t.join();
+    return 0;
 }

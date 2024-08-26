@@ -1,0 +1,17 @@
+{
+    "event": "get_my_user",
+    "data": {
+        "data": {
+            "experience": 0,
+            "gold": "100",
+            "crystal": "452",
+            "is_admin": false,
+            "uuid": "164a4d3b-39c8-435c-8412-49b258ddb91b",
+            "created_at": "2024-08-25T21:39:26.640Z",
+            "discord_id": "Hello",
+            "level": 1,
+            "experience_to_next_level": 69
+        },
+        "status": 200
+    }
+}
